@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A conversation turn between the user and ITACHI AI in English or Hindi.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "role": { "type": "string", "enum": ["user", "model"], "description": "Message author role." },
+        "text": { "type": "string", "description": "Message text content." },
+        "language": { "type": "string", "enum": ["en", "hi"], "description": "Language code for voice/text." },
+        "sourceCount": { "type": "integer", "description": "Number of sources referenced if research answer." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "role", "text", "language", "createdAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "A daily task or smart reminder managed inside ITACHI AI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Short task or reminder title." },
+        "detail": { "type": "string", "description": "Optional context or notes." },
+        "timeLabel": { "type": "string", "description": "Display time slot label e.g. 5:30 PM." },
+        "sortOrder": { "type": "integer", "description": "Hour/order index for timeline display." },
+        "completed": { "type": "boolean", "description": "Completion state." },
+        "priority": { "type": "string", "enum": ["normal", "high"], "description": "Task priority." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "detail", "timeLabel", "sortOrder", "completed", "priority", "createdAt", "updatedAt"]
+    },
+    "NoteItem": {
+      "title": "NoteItem",
+      "description": "A personal note saved by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Note heading." },
+        "content": { "type": "string", "description": "Note body text." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "content", "createdAt", "updatedAt"]
+    },
+    "MemoryFact": {
+      "title": "MemoryFact",
+      "description": "User-controlled persistent memory item injected into ITACHI AI context.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "content": { "type": "string", "description": "Memory statement controlled by the user." },
+        "category": { "type": "string", "enum": ["preference", "fact", "goal"], "description": "Memory classification." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "content", "category", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "User-scoped conversation history."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "User-scoped daily tasks and reminders."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/NoteItem" },
+      "description": "User-scoped notes."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryFact" },
+      "description": "User-scoped AI memory facts."
+    }
+  }
+}

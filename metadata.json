@@ -1,0 +1,8 @@
+{
+  "name": "ITACHI AI",
+  "description": "Futuristic holographic personal AI assistant with animated reactor HUD, bilingual Hindi/English voice interaction, phone controls, live system monitor, smart reminders, notes, tasks, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

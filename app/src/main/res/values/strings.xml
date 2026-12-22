@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">ITACHI AI</string>
+    <string name="brand_title">ITACHI AI</string>
+    <string name="brand_short">ITACHI</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="auth_subtitle">Neural core link requires verified Google authentication to sync your memories, tasks, notes, and live AI dialogue.</string>
+    <string name="tab_talk">Talk</string>
+    <string name="tab_type">Type</string>
+    <string name="tab_today">Today</string>
+    <string name="tab_system">System</string>
+    <string name="tab_storage">Storage</string>
+    <string name="tab_accounts">Accounts</string>
+    <string name="tab_settings">Settings</string>
+    <string name="mic_open">Microphone open</string>
+    <string name="mic_closed">Microphone closed</string>
+    <string name="core_idle">Core ready</string>
+    <string name="core_listening">Core listening</string>
+    <string name="core_thinking">Core thinking</string>
+    <string name="core_speaking">Core speaking</string>
+    <string name="core_error">Core alert</string>
+    <string name="cd_itachi_reactor">ITACHI AI animated reactor core</string>
+    <string name="cd_mic_button">Toggle voice listening</string>
+    <string name="cd_send_message">Send message to ITACHI</string>
+    <string name="cd_flashlight">Toggle device flashlight</string>
+    <string name="cd_user_avatar">User profile picture</string>
+</resources>
