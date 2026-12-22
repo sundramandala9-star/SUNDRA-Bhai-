@@ -28,7 +28,7 @@ class SettingsStore(private val context: Context) {
 
     val preferencesFlow: Flow<AssistantPreferences> = context.itachiPrefsDataStore.data.map { prefs ->
         val themeRaw = prefs[Keys.THEME_MODE]
-        val theme = NeonThemeMode.entries.firstOrNull { it.name == themeRaw } ?: NeonThemeMode.BLUE_NEON
+        val theme = NeonThemeMode.entries.firstOrNull { it.name == themeRaw } ?: NeonThemeMode.GOLDEN_NEON
         AssistantPreferences(
             themeMode = theme,
             language = AssistantLanguage.fromCode(prefs[Keys.LANGUAGE]),

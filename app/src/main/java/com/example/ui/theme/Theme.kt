@@ -114,7 +114,7 @@ val ItachiShapes = Shapes(
 
 @Composable
 fun ItachiTheme(
-    themeMode: NeonThemeMode = NeonThemeMode.BLUE_NEON,
+    themeMode: NeonThemeMode = NeonThemeMode.GOLDEN_NEON,
     content: @Composable () -> Unit
 ) {
     val palette = if (themeMode == NeonThemeMode.GOLDEN_NEON) GoldHudPalette else BlueHudPalette

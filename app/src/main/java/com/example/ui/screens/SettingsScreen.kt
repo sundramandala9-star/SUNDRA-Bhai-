@@ -1,7 +1,10 @@
 package com.example.ui.screens
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -18,7 +21,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.DeleteForever
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -224,6 +230,66 @@ fun SettingsScreen(
                     .height(48.dp)
             ) {
                 Text("MANAGE SYSTEM PERMISSIONS", style = MaterialTheme.typography.titleSmall)
+            }
+        }
+
+        // APK Download & GitHub Integration
+        HudPanel(title = "APK Download & GitHub") {
+            val openUrl: (String) -> Unit = { url ->
+                try {
+                    val viewIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                    context.startActivity(viewIntent)
+                } catch (_: Exception) {
+                    Toast.makeText(context, "Could not open link", Toast.LENGTH_SHORT).show()
+                }
+            }
+            Text(
+                text = "Repo: sundramandala9-star/SUNDRA-Bhai-",
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textSecondary
+            )
+            Spacer(Modifier.height(8.dp))
+            Button(
+                onClick = { openUrl("https://github.com/sundramandala9-star/SUNDRA-Bhai-/releases") },
+                shape = CutCornerShape(8.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = palette.primaryGlow,
+                    contentColor = palette.background
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("download_apk_releases_button")
+            ) {
+                Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("DOWNLOAD APK (RELEASES)", style = MaterialTheme.typography.titleSmall)
+            }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = { openUrl("https://github.com/sundramandala9-star/SUNDRA-Bhai-/actions") },
+                shape = CutCornerShape(8.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("github_actions_builds_button")
+            ) {
+                Icon(Icons.Default.Build, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("APK BUILD HISTORY (ACTIONS)", style = MaterialTheme.typography.titleSmall)
+            }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = { openUrl("https://github.com/sundramandala9-star/SUNDRA-Bhai-") },
+                shape = CutCornerShape(8.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("open_github_repo_button")
+            ) {
+                Icon(Icons.Default.Code, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("OPEN GITHUB REPO", style = MaterialTheme.typography.titleSmall)
             }
         }
 

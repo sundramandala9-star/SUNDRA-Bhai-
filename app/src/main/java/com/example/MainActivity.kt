@@ -14,6 +14,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -29,9 +30,11 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
@@ -62,6 +65,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -285,7 +289,7 @@ private fun ItachiCockpitRoot(
                     label = "hudScreenTransition",
                     modifier = Modifier
                         .fillMaxSize()
-                        .widthIn(max = 720.dp)
+                        .widthIn(max = 1280.dp)
                 ) { tab ->
                     when (tab) {
                         HudTab.TALK -> TalkScreen(
@@ -295,6 +299,8 @@ private fun ItachiCockpitRoot(
                             liveTranscript = liveTranscript,
                             streamingReply = streamingReply,
                             lastModelReply = lastModelReply,
+                            tasksPreview = tasksList,
+                            accountLabel = user.email ?: user.displayName ?: "Verified Google Account",
                             telemetry = telemetry,
                             preferences = preferences,
                             weather = weather,
@@ -509,65 +515,134 @@ private fun HudBottomDock(
         HudTab.SETTINGS to Icons.Default.Settings
     )
 
-    Box(
-        modifier = modifier
-            .clip(CutCornerShape(12.dp))
-            .background(palette.panelStrong)
-            .drawBehind {
-                val c = 12.dp.toPx()
-                val path = Path().apply {
-                    moveTo(c, 0f)
-                    lineTo(size.width - c, 0f)
-                    lineTo(size.width, c)
-                    lineTo(size.width, size.height - c)
-                    lineTo(size.width - c, size.height)
-                    lineTo(c, size.height)
-                    lineTo(0f, size.height - c)
-                    lineTo(0f, c)
-                    close()
-                }
-                drawPath(path, palette.primaryGlow.copy(alpha = 0.55f), style = Stroke(1.3.dp.toPx()))
-            }
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
     ) {
-        Row(
+        // Left bright cockpit rail accent
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 6.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            items.forEach { (tab, icon) ->
-                val selected = activeTab == tab
-                Column(
-                    modifier = Modifier
-                        .clip(CutCornerShape(8.dp))
-                        .background(
-                            if (selected) palette.primaryGlow.copy(alpha = 0.18f) else palette.panel.copy(alpha = 0f)
+                .width(3.dp)
+                .height(34.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            palette.primaryGlow.copy(alpha = 0f),
+                            palette.textPrimary,
+                            palette.primaryGlow,
+                            palette.primaryGlow.copy(alpha = 0f)
                         )
-                        .clickable { onSelectTab(tab) }
-                        .widthIn(min = 58.dp)
-                        .height(54.dp)
-                        .padding(horizontal = 8.dp, vertical = 6.dp)
-                        .testTag("nav_${tab.name.lowercase()}"),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = tab.label,
-                        tint = if (selected) palette.primaryGlow else palette.textSecondary,
-                        modifier = Modifier.size(20.dp)
                     )
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = tab.label.uppercase(),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (selected) palette.primaryGlow else palette.textSecondary,
-                        maxLines = 1
-                    )
+                )
+        )
+        Spacer(Modifier.width(6.dp))
+
+        Box(
+            modifier = Modifier
+                .weight(1f, fill = false)
+                .clip(CutCornerShape(14.dp))
+                .background(palette.panelStrong)
+                .drawBehind {
+                    val c = 14.dp.toPx()
+                    val path = Path().apply {
+                        moveTo(c, 0f)
+                        lineTo(size.width - c, 0f)
+                        lineTo(size.width, c)
+                        lineTo(size.width, size.height - c)
+                        lineTo(size.width - c, size.height)
+                        lineTo(c, size.height)
+                        lineTo(0f, size.height - c)
+                        lineTo(0f, c)
+                        close()
+                    }
+                    drawPath(path, palette.primaryGlow.copy(alpha = 0.65f), style = Stroke(1.3.dp.toPx()))
+                }
+        ) {
+            Row(
+                modifier = Modifier
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                items.forEach { (tab, icon) ->
+                    val selected = activeTab == tab
+                    Column(
+                        modifier = Modifier
+                            .clip(CutCornerShape(10.dp))
+                            .clickable { onSelectTab(tab) }
+                            .widthIn(min = 56.dp)
+                            .height(60.dp)
+                            .padding(horizontal = 6.dp, vertical = 4.dp)
+                            .testTag("nav_${tab.name.lowercase()}"),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(34.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (selected) {
+                                        Brush.radialGradient(
+                                            listOf(
+                                                palette.primaryGlow.copy(alpha = 0.38f),
+                                                palette.panelStrong.copy(alpha = 0.9f)
+                                            )
+                                        )
+                                    } else {
+                                        Brush.radialGradient(
+                                            listOf(
+                                                palette.primaryGlow.copy(alpha = 0.08f),
+                                                palette.panel.copy(alpha = 0.4f)
+                                            )
+                                        )
+                                    }
+                                )
+                                .border(
+                                    width = if (selected) 1.5.dp else 1.dp,
+                                    color = if (selected) palette.textPrimary.copy(alpha = 0.92f) else palette.primaryGlow.copy(alpha = 0.42f),
+                                    shape = CircleShape
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = icon,
+                                contentDescription = tab.label,
+                                tint = if (selected) palette.textPrimary else palette.primaryGlow.copy(alpha = 0.85f),
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                        Spacer(Modifier.height(3.dp))
+                        Text(
+                            text = tab.label,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (selected) palette.textPrimary else palette.textSecondary,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                            maxLines = 1
+                        )
+                    }
                 }
             }
         }
+
+        Spacer(Modifier.width(6.dp))
+        // Right bright cockpit rail accent
+        Box(
+            modifier = Modifier
+                .width(3.dp)
+                .height(34.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            palette.primaryGlow.copy(alpha = 0f),
+                            palette.textPrimary,
+                            palette.primaryGlow,
+                            palette.primaryGlow.copy(alpha = 0f)
+                        )
+                    )
+                )
+        )
     }
 }

@@ -70,8 +70,8 @@ fun HudBackdrop(
             )
             .drawBehind {
                 // Subtle cockpit grid lines
-                val step = 42.dp.toPx()
-                val gridColor = palette.primaryGlow.copy(alpha = 0.035f)
+                val step = 48.dp.toPx()
+                val gridColor = palette.primaryGlow.copy(alpha = 0.025f)
                 var x = 0f
                 while (x < size.width) {
                     drawLine(gridColor, Offset(x, 0f), Offset(x, size.height), strokeWidth = 1f)
@@ -82,21 +82,46 @@ fun HudBackdrop(
                     drawLine(gridColor, Offset(0f, y), Offset(size.width, y), strokeWidth = 1f)
                     y += step
                 }
-                // Side cockpit accent rails
-                val railInset = 4.dp.toPx()
-                val railColor = palette.primaryGlow.copy(alpha = 0.35f)
+                // Outer chamfered cockpit frame matching reference bezel
+                val inset = 5.dp.toPx()
+                val cut = 22.dp.toPx()
+                val framePath = Path().apply {
+                    moveTo(inset + cut, inset)
+                    lineTo(size.width - inset - cut, inset)
+                    lineTo(size.width - inset, inset + cut)
+                    lineTo(size.width - inset, size.height - inset - cut)
+                    lineTo(size.width - inset - cut, size.height - inset)
+                    lineTo(inset + cut, size.height - inset)
+                    lineTo(inset, size.height - inset - cut)
+                    lineTo(inset, inset + cut)
+                    close()
+                }
+                drawPath(framePath, palette.border.copy(alpha = 0.65f), style = Stroke(1.6.dp.toPx()))
+
+                // Bright white-gold accent bars on left/right midpoint rails
+                val barLen = (size.height * 0.14f).coerceIn(48.dp.toPx(), 120.dp.toPx())
+                val midY = size.height / 2f
                 drawLine(
-                    railColor,
-                    Offset(railInset, size.height * 0.14f),
-                    Offset(railInset, size.height * 0.86f),
-                    strokeWidth = 2.dp.toPx()
+                    palette.secondaryGlow.copy(alpha = 0.9f),
+                    Offset(inset, midY - barLen / 2f),
+                    Offset(inset, midY + barLen / 2f),
+                    strokeWidth = 2.6.dp.toPx()
                 )
                 drawLine(
-                    railColor,
-                    Offset(size.width - railInset, size.height * 0.14f),
-                    Offset(size.width - railInset, size.height * 0.86f),
-                    strokeWidth = 2.dp.toPx()
+                    palette.secondaryGlow.copy(alpha = 0.9f),
+                    Offset(size.width - inset, midY - barLen / 2f),
+                    Offset(size.width - inset, midY + barLen / 2f),
+                    strokeWidth = 2.6.dp.toPx()
                 )
+
+                // Fine side tick ruler markings inside top/bottom corners
+                val tickColor = palette.primaryGlow.copy(alpha = 0.35f)
+                var ty = inset + cut + 14.dp.toPx()
+                while (ty < size.height * 0.28f) {
+                    drawLine(tickColor, Offset(inset + 2.dp.toPx(), ty), Offset(inset + 7.dp.toPx(), ty), 1.dp.toPx())
+                    drawLine(tickColor, Offset(size.width - inset - 7.dp.toPx(), ty), Offset(size.width - inset - 2.dp.toPx(), ty), 1.dp.toPx())
+                    ty += 6.dp.toPx()
+                }
             }
     ) {
         content()
@@ -391,9 +416,19 @@ fun CpuIsometricChart(
                 val yTop = yBottom - h
                 val alpha = (0.28f + 0.62f * depthRatio).coerceIn(0.2f, 0.95f)
 
+                // Incandescent white-gold aura behind pillar
+                drawRect(
+                    color = baseColor.copy(alpha = alpha * 0.22f),
+                    topLeft = Offset(x - 1.5.dp.toPx(), yTop - 1.5.dp.toPx()),
+                    size = Size(barW + 3.dp.toPx(), h + 1.5.dp.toPx())
+                )
                 drawRect(
                     brush = Brush.verticalGradient(
-                        colors = listOf(topColor.copy(alpha = alpha), baseColor.copy(alpha = alpha * 0.35f)),
+                        colors = listOf(
+                            Color.White.copy(alpha = alpha.coerceAtMost(0.98f)),
+                            topColor.copy(alpha = alpha),
+                            baseColor.copy(alpha = alpha * 0.45f)
+                        ),
                         startY = yTop,
                         endY = yBottom
                     ),
@@ -401,9 +436,9 @@ fun CpuIsometricChart(
                     size = Size(barW, h)
                 )
                 drawRect(
-                    color = topColor.copy(alpha = (alpha + 0.1f).coerceAtMost(1f)),
+                    color = Color.White.copy(alpha = (alpha + 0.15f).coerceAtMost(1f)),
                     topLeft = Offset(x, yTop),
-                    size = Size(barW, 2.5.dp.toPx())
+                    size = Size(barW, 3.dp.toPx())
                 )
             }
         }

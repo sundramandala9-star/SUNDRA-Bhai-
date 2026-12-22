@@ -117,7 +117,7 @@ data class VoiceOption(
 )
 
 data class AssistantPreferences(
-    val themeMode: NeonThemeMode = NeonThemeMode.BLUE_NEON,
+    val themeMode: NeonThemeMode = NeonThemeMode.GOLDEN_NEON,
     val language: AssistantLanguage = AssistantLanguage.ENGLISH,
     val wakeWordEnabled: Boolean = false,
     val autoSpeak: Boolean = true,
